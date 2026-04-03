@@ -1,362 +1,411 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dimas — AI Engineer in the Making</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:#07070f;color:#e8e6f0;font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
-a{text-decoration:none;color:inherit;}
-
-#cursor{position:fixed;top:0;left:0;z-index:9999;width:10px;height:10px;background:#d4af37;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:transform 0.15s ease;}
-#cursor-ring{position:fixed;top:0;left:0;z-index:9998;width:38px;height:38px;border:1.5px solid rgba(212,175,55,0.4);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s,border-color 0.3s;}
-body.hovered #cursor{transform:translate(-50%,-50%) scale(2.5);}
-body.hovered #cursor-ring{width:60px;height:60px;border-color:rgba(212,175,55,0.2);}
-
-:root{
-  --void:#07070f;--deep:#0d0d1a;--card:#111120;
-  --border:rgba(255,255,255,0.055);--border2:rgba(212,175,55,0.2);
-  --gold:#d4af37;--gold2:#f0c040;--silver:#94a3b8;--green:#22c55e;
-  --text:#e8e6f0;--muted:rgba(232,230,240,0.38);
-}
-
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");opacity:0.55;}
-.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 700px 500px at 80% 10%,rgba(212,175,55,0.055) 0%,transparent 70%),radial-gradient(ellipse 500px 400px at 10% 80%,rgba(99,70,200,0.04) 0%,transparent 70%);}
-
-::-webkit-scrollbar{width:4px;}
-::-webkit-scrollbar-track{background:var(--void);}
-::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:22px 56px;display:flex;justify-content:space-between;align-items:center;transition:background 0.4s,padding 0.4s;}
-nav.scrolled{padding:14px 56px;background:rgba(7,7,15,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
-.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;letter-spacing:0.5px;}
-.nav-logo em{color:var(--gold);font-style:italic;}
-.nav-links{display:flex;gap:36px;}
-.nav-links a{font-size:11.5px;font-weight:500;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);transition:color 0.2s;}
-.nav-links a:hover{color:var(--text);}
-.nav-cta{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border:1px solid var(--border2);padding:8px 20px;border-radius:100px;transition:all 0.3s;}
-.nav-cta:hover{background:rgba(212,175,55,0.08);}
-
-/* HERO */
-.hero{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 56px;gap:48px;max-width:1280px;margin:0 auto;}
-.hero-left{padding-top:80px;}
-
-.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:32px;opacity:0;animation:rise 0.7s 0.2s ease forwards;}
-.hero-eyebrow-line{width:32px;height:1px;background:var(--gold);}
-.hero-eyebrow-text{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);}
-
-.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(4.5rem,9vw,8.5rem);font-weight:300;line-height:0.92;letter-spacing:-2px;margin-bottom:8px;opacity:0;animation:rise 0.7s 0.35s ease forwards;}
-.hero-name strong{font-weight:700;display:block;background:linear-gradient(135deg,#e8e6f0 30%,#d4af37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-role{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.8vw,2.1rem);font-weight:300;font-style:italic;color:var(--muted);margin-bottom:36px;opacity:0;animation:rise 0.7s 0.45s ease forwards;}
-.hero-role span{color:var(--gold);font-style:italic;}
-.hero-desc{font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;max-width:440px;margin-bottom:48px;opacity:0;animation:rise 0.7s 0.55s ease forwards;}
-.hero-desc strong{color:var(--text);font-weight:500;}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:rise 0.7s 0.65s ease forwards;}
-
-.btn-gold{background:var(--gold);color:#07070f;border:none;padding:15px 32px;border-radius:100px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.5px;cursor:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;}
-.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(212,175,55,0.25);}
-.btn-outline{background:transparent;color:var(--muted);border:1px solid var(--border);padding:15px 32px;border-radius:100px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;cursor:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;}
-.btn-outline:hover{color:var(--text);border-color:rgba(255,255,255,0.15);}
-
-.hero-right{display:flex;flex-direction:column;gap:12px;padding-top:100px;opacity:0;animation:slideIn 0.9s 0.5s cubic-bezier(.23,1,.32,1) forwards;}
-
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 24px;display:flex;align-items:center;gap:16px;transition:all 0.3s;position:relative;overflow:hidden;}
-.stat-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0 3px 3px 0;}
-.stat-card.gold::before{background:var(--gold);}
-.stat-card.green::before{background:var(--green);}
-.stat-card.silver::before{background:var(--silver);}
-.stat-card.purple::before{background:#8b5cf6;}
-.stat-card:hover{transform:translateX(6px);border-color:var(--border2);}
-.stat-ico{font-size:22px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.stat-label{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
-.stat-val{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--text);}
-
-/* TICKER */
-.ticker-wrap{position:relative;z-index:2;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;overflow:hidden;background:var(--deep);}
-.ticker-track{display:flex;animation:ticker 30s linear infinite;width:max-content;}
-.ticker-item{display:flex;align-items:center;gap:10px;padding:0 28px;white-space:nowrap;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
-.ticker-item span{color:var(--gold);}
-@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-
-/* SECTIONS */
-.sections{position:relative;z-index:2;}
-
-/* ABOUT */
-.about{max-width:1280px;margin:0 auto;padding:120px 56px;display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start;}
-.about-left{position:sticky;top:100px;}
-
-.sec-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
-.sec-tag::before{content:'';width:20px;height:1px;background:var(--gold);}
-.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:700;line-height:1.0;letter-spacing:-2px;margin-bottom:24px;}
-.sec-title em{font-style:italic;color:var(--gold);}
-.sec-body{font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;}
-.sec-body p+p{margin-top:16px;}
-.sec-body strong{color:var(--text);font-weight:500;}
-
-.about-right{display:flex;flex-direction:column;gap:11px;}
-.fact-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:center;transition:all 0.35s cubic-bezier(.23,1,.32,1);}
-.fact-card:hover{border-color:rgba(212,175,55,0.18);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,0.3);}
-.fact-ico{width:42px;height:42px;border-radius:11px;background:rgba(212,175,55,0.07);border:1px solid rgba(212,175,55,0.12);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
-.fact-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
-.fact-val{font-size:13.5px;font-weight:500;color:var(--text);line-height:1.4;}
-
-/* DIVIDER */
-.section-divider{max-width:1280px;margin:0 auto;padding:0 56px;position:relative;z-index:2;}
-.section-divider hr{border:none;border-top:1px solid var(--border);}
-
-/* ROADMAP */
-.roadmap-section{max-width:1280px;margin:0 auto;padding:120px 56px;}
-.roadmap-header{margin-bottom:60px;max-width:600px;}
-.roadmap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
-
-.phase-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px 30px;position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(.23,1,.32,1);}
-.phase-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,175,55,0.04),transparent 60%);opacity:0;transition:opacity 0.4s;}
-.phase-card:hover{transform:translateY(-6px);border-color:rgba(212,175,55,0.2);box-shadow:0 24px 60px rgba(0,0,0,0.4);}
-.phase-card:hover::after{opacity:1;}
-.phase-num-big{font-family:'Cormorant Garamond',serif;font-size:6rem;font-weight:700;line-height:1;position:absolute;top:16px;right:24px;opacity:0.04;letter-spacing:-4px;pointer-events:none;}
-.phase-status{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:100px;margin-bottom:20px;}
-.status-now{background:rgba(212,175,55,0.1);color:var(--gold);border:1px solid rgba(212,175,55,0.2);}
-.status-next{background:rgba(99,102,241,0.1);color:#818cf8;border:1px solid rgba(99,102,241,0.2);}
-.status-later{background:rgba(148,163,184,0.08);color:var(--silver);border:1px solid rgba(148,163,184,0.15);}
-.status-dot{width:5px;height:5px;border-radius:50%;background:currentColor;}
-.status-now .status-dot{animation:pulse2 1.5s infinite;}
-@keyframes pulse2{0%,100%{opacity:1}50%{opacity:0.3}}
-.phase-title{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:700;line-height:1.15;letter-spacing:-0.5px;margin-bottom:12px;}
-.phase-desc{font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.75;margin-bottom:20px;}
-.phase-income{display:inline-flex;align-items:center;gap:7px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.15);color:var(--green);font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:0.5px;padding:6px 14px;border-radius:8px;}
-
-/* GOAL */
-.goal-section{position:relative;z-index:2;padding:120px 56px 160px;max-width:1280px;margin:0 auto;}
-.goal-inner{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:80px 72px;display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center;position:relative;overflow:hidden;}
-.goal-inner::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.06) 0%,transparent 70%);top:-200px;right:-100px;pointer-events:none;}
-.goal-label{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:12px;}
-.goal-label::before{content:'';width:20px;height:1px;background:var(--gold);}
-.goal-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px;}
-.goal-title em{font-style:italic;color:var(--gold);}
-.goal-body{font-size:15px;font-weight:300;color:var(--muted);line-height:1.85;max-width:500px;margin-bottom:40px;}
-.goal-body strong{color:var(--text);font-weight:500;}
-.goal-stats-col{display:flex;flex-direction:column;gap:16px;flex-shrink:0;}
-.goal-stat{text-align:center;padding:24px 32px;background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:16px;}
-.goal-stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px;}
-.goal-stat-label{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
-
-/* FOOTER */
-footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:40px 56px;display:flex;justify-content:space-between;align-items:center;max-width:1280px;margin:0 auto;}
-.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--muted);}
-.footer-logo em{color:var(--gold);font-style:italic;}
-.footer-tagline{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
-.footer-copy{font-size:12px;color:rgba(232,230,240,0.2);}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s cubic-bezier(.23,1,.32,1),transform 0.8s cubic-bezier(.23,1,.32,1);}
-.reveal.visible{opacity:1;transform:translateY(0);}
-.reveal-delay-1{transition-delay:0.1s;}
-.reveal-delay-2{transition-delay:0.2s;}
-.reveal-delay-3{transition-delay:0.3s;}
-.reveal-delay-4{transition-delay:0.4s;}
-
-@keyframes rise{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
-@keyframes slideIn{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
-
-/* MOBILE */
-@media(max-width:900px){
-  nav,nav.scrolled{padding:16px 22px;}
-  .nav-links{display:none;}
-  .hero{grid-template-columns:1fr;padding:100px 22px 60px;min-height:auto;gap:40px;}
-  .hero-left{padding-top:0;}
-  .hero-right{padding-top:0;}
-  .about{grid-template-columns:1fr;padding:80px 22px;gap:40px;}
-  .about-left{position:static;}
-  .roadmap-section{padding:80px 22px;}
-  .roadmap-grid{grid-template-columns:1fr;}
-  .goal-section{padding:80px 22px 100px;}
-  .goal-inner{grid-template-columns:1fr;padding:40px 26px;gap:36px;}
-  .goal-stats-col{flex-direction:row;justify-content:center;}
-  .goal-stat{padding:16px 18px;}
-  .goal-stat-num{font-size:2.2rem;}
-  footer{padding:28px 22px;flex-direction:column;gap:12px;text-align:center;}
-  .section-divider{padding:0 22px;}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dimas Erlangga — AI Engineer & Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-<div class="grain"></div>
-<div class="ambient"></div>
 
-<nav id="navbar">
-  <div class="nav-logo">Dimas <em>Erlangga</em></div>
-  <div class="nav-links">
-    <a href="#about">Tentang</a>
-    <a href="#roadmap">Roadmap</a>
-    <a href="#goal">Tujuan</a>
-  </div>
-  <a href="#goal" class="nav-cta">Kontak →</a>
-</nav>
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
 
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">
-      <div class="hero-eyebrow-line"></div>
-      <div class="hero-eyebrow-text">AI Engineer in the Making · Medan 🇮🇩</div>
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">DE<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">Tentang</a>
+      <a href="#skills">Skill</a>
+      <a href="#projects">Proyek</a>
+      <a href="#contact">Kontak</a>
     </div>
-    <h1 class="hero-name">
-      <span style="font-weight:300;font-size:0.52em;display:block;letter-spacing:0;margin-bottom:8px;color:var(--muted);">Saya adalah</span>
-      <strong>Dimas</strong>
-    </h1>
-    <div class="hero-role">Calon <span>AI Engineer</span> dari Sumatera.</div>
-    <p class="hero-desc">
-      Seorang anak Medan yang merantau di <strong>Colombo, Sri Lanka</strong> — belajar dari nol setiap hari, membangun fondasi menuju <strong>kebebasan finansial</strong> sebagai AI Engineer.
-    </p>
-    <div class="hero-actions">
-      <a href="#roadmap" class="btn-gold">🗺️ Lihat Roadmap Saya</a>
-      <a href="#about" class="btn-outline">Tentang Saya ↓</a>
+    <a href="#contact" class="nav-cta">Hubungi Saya</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+      <div class="hero-glow glow-3"></div>
     </div>
-  </div>
-  <div class="hero-right">
-    <div class="stat-card gold"><div class="stat-ico">📍</div><div class="stat-content"><div class="stat-label">Lokasi Saat Ini</div><div class="stat-val">Colombo, Sri Lanka</div></div></div>
-    <div class="stat-card green"><div class="stat-ico">🟢</div><div class="stat-content"><div class="stat-label">Status Belajar</div><div class="stat-val">Aktif · Fase 1 — HTML & CSS</div></div></div>
-    <div class="stat-card silver"><div class="stat-ico">🎯</div><div class="stat-content"><div class="stat-label">Target</div><div class="stat-val">AI Engineer dalam 5 Tahun</div></div></div>
-    <div class="stat-card purple"><div class="stat-ico">💡</div><div class="stat-content"><div class="stat-label">Motivasi</div><div class="stat-val">Bebas Waktu · Kerja Remote</div></div></div>
-    <div class="stat-card gold"><div class="stat-ico">⏱️</div><div class="stat-content"><div class="stat-label">Konsistensi</div><div class="stat-val">30–60 Menit Setiap Hari</div></div></div>
-  </div>
-</section>
 
-<div class="ticker-wrap">
-  <div class="ticker-track">
-    <div class="ticker-item"><span>✦</span>HTML &amp; CSS</div><div class="ticker-item"><span>✦</span>JavaScript</div><div class="ticker-item"><span>✦</span>Python</div><div class="ticker-item"><span>✦</span>OpenAI API</div><div class="ticker-item"><span>✦</span>Claude API</div><div class="ticker-item"><span>✦</span>LangChain</div><div class="ticker-item"><span>✦</span>AI Agent</div><div class="ticker-item"><span>✦</span>FastAPI</div><div class="ticker-item"><span>✦</span>PostgreSQL</div><div class="ticker-item"><span>✦</span>Remote Work</div><div class="ticker-item"><span>✦</span>Freelance AI</div>
-    <div class="ticker-item"><span>✦</span>HTML &amp; CSS</div><div class="ticker-item"><span>✦</span>JavaScript</div><div class="ticker-item"><span>✦</span>Python</div><div class="ticker-item"><span>✦</span>OpenAI API</div><div class="ticker-item"><span>✦</span>Claude API</div><div class="ticker-item"><span>✦</span>LangChain</div><div class="ticker-item"><span>✦</span>AI Agent</div><div class="ticker-item"><span>✦</span>FastAPI</div><div class="ticker-item"><span>✦</span>PostgreSQL</div><div class="ticker-item"><span>✦</span>Remote Work</div><div class="ticker-item"><span>✦</span>Freelance AI</div>
-  </div>
-</div>
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="tag-dot"></span>
+        Available for work · Sri Lanka
+      </div>
 
-<div class="sections">
-  <div id="about" class="about">
-    <div class="about-left reveal">
-      <div class="sec-tag">Tentang Saya</div>
-      <h2 class="sec-title">Siapa<br><em>Dimas?</em></h2>
-      <div class="sec-body">
-        <p>Bukan programmer sejak lahir. Bukan lulusan IT. Hanya seorang pemuda dari <strong>Medan, Sumatera Utara</strong> yang memutuskan bahwa hidupnya bisa lebih dari shift 12 jam sehari.</p>
-        <p>Saat ini merantau di <strong>Colombo, Sri Lanka</strong> — bekerja keras di siang hari, belajar coding di malam hari. Setiap menit yang tersisa adalah investasi untuk masa depan.</p>
-        <p>Tujuannya sederhana tapi bermakna: <strong>bisa kerja dari mana saja, kapan saja — dan kembali ke Medan dengan versi diri yang lebih baik.</strong></p>
+      <h1 class="hero-title">
+        <span class="line" data-text="Dimas">Dimas</span>
+        <span class="line accent-line" data-text="Erlangga">Erlangga</span>
+      </h1>
+
+      <p class="hero-role">
+        <span class="role-item active">AI Engineer</span>
+        <span class="role-sep">/</span>
+        <span class="role-item">Web Developer</span>
+        <span class="role-sep">/</span>
+        <span class="role-item">Web3 Builder</span>
+      </p>
+
+      <p class="hero-desc">
+        Membangun masa depan dari Sri Lanka menuju Medan — 
+        satu baris kode setiap hari. Spesialisasi di AI Engineering, 
+        Web Development, dan teknologi Web3/Web4.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">
+          <span>Lihat Proyek</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="https://github.com/dimaserla2506-droid" target="_blank" class="btn-secondary">
+          GitHub
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">2026</span>
+          <span class="stat-label">Mulai Belajar</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num">2030</span>
+          <span class="stat-label">Target Freedom</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num">1 jam</span>
+          <span class="stat-label">Belajar/Hari</span>
+        </div>
       </div>
     </div>
-    <div class="about-right">
-      <div class="fact-card reveal reveal-delay-1"><div class="fact-ico">🏙️</div><div><div class="fact-label">Kota Asal</div><div class="fact-val">Medan, Sumatera Utara, Indonesia 🇮🇩</div></div></div>
-      <div class="fact-card reveal reveal-delay-2"><div class="fact-ico">✈️</div><div><div class="fact-label">Merantau Di</div><div class="fact-val">Colombo, Sri Lanka — 4+ Tahun</div></div></div>
-      <div class="fact-card reveal reveal-delay-3"><div class="fact-ico">💼</div><div><div class="fact-label">Pekerjaan Sekarang</div><div class="fact-val">Customer Service · Sambil Belajar Coding</div></div></div>
-      <div class="fact-card reveal reveal-delay-4"><div class="fact-ico">📚</div><div><div class="fact-label">Mulai Belajar Dari</div><div class="fact-val">HTML, CSS, JavaScript — Dari Nol Sekali</div></div></div>
-      <div class="fact-card reveal reveal-delay-1"><div class="fact-ico">🚀</div><div><div class="fact-label">Tujuan Akhir</div><div class="fact-val">AI Engineer · $3.000–10.000/bulan · Remote</div></div></div>
-      <div class="fact-card reveal reveal-delay-2"><div class="fact-ico">⏳</div><div><div class="fact-label">Target Bebas</div><div class="fact-val">Maksimal 5 Tahun dari Sekarang</div></div></div>
-    </div>
-  </div>
 
-  <div class="section-divider"><hr></div>
-
-  <div id="roadmap" class="roadmap-section">
-    <div class="roadmap-header reveal">
-      <div class="sec-tag">Perjalanan</div>
-      <h2 class="sec-title">Roadmap<br><em>4 Fase</em></h2>
-      <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.8;margin-top:16px;">Tidak ada deadline. Tidak ada tekanan waktu. Yang ada hanya satu langkah demi satu langkah — pelan tapi pasti, sampai tiba di tujuan.</p>
-    </div>
-    <div class="roadmap-grid">
-      <div class="phase-card reveal reveal-delay-1">
-        <div class="phase-num-big">01</div>
-        <div class="phase-status status-now"><div class="status-dot"></div>Sedang Berjalan</div>
-        <div class="phase-title">Fondasi —<br>HTML, CSS, JS & Python</div>
-        <div class="phase-desc">Mulai dari nol. Pahami cara browser bekerja, tulis kode pertama dengan tangan sendiri, dan bangun logika berpikir seorang programmer sejati.</div>
-        <div class="phase-income">💰 Rp 1–3 juta / proyek website</div>
-      </div>
-      <div class="phase-card reveal reveal-delay-2">
-        <div class="phase-num-big">02</div>
-        <div class="phase-status status-next"><div class="status-dot"></div>Berikutnya</div>
-        <div class="phase-title">Masuk Dunia AI —<br>API & Chatbot Pertama</div>
-        <div class="phase-desc">Hubungkan Python ke OpenAI dan Claude API. Bangun chatbot pertama yang bisa dijual ke UMKM lokal maupun bisnis internasional.</div>
-        <div class="phase-income">💰 Rp 3–8 juta / bulan dari chatbot</div>
-      </div>
-      <div class="phase-card reveal reveal-delay-3">
-        <div class="phase-num-big">03</div>
-        <div class="phase-status status-later"><div class="status-dot"></div>Fase Lanjutan</div>
-        <div class="phase-title">AI Agent —<br>Otomasi & Produk AI</div>
-        <div class="phase-desc">Bangun AI yang bisa berpikir dan bertindak sendiri. Ciptakan produk AI yang menghasilkan pendapatan berulang setiap bulan dari klien perusahaan.</div>
-        <div class="phase-income">💰 Rp 15–40 juta / bulan recurring</div>
-      </div>
-      <div class="phase-card reveal reveal-delay-4">
-        <div class="phase-num-big">04</div>
-        <div class="phase-status status-later"><div class="status-dot"></div>Tujuan Akhir</div>
-        <div class="phase-title">Spesialisasi —<br>Remote & Agency AI</div>
-        <div class="phase-desc">Pilih industri, bangun reputasi global, freelance internasional — atau bangun agency AI sendiri. Kerja dari Medan, dibayar dalam USD.</div>
-        <div class="phase-income">💰 $3.000–$10.000 / bulan remote</div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="card-header">
+          <div class="card-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="card-title">dimas.js</span>
+        </div>
+        <div class="card-code">
+          <div class="code-line"><span class="c-purple">const</span> <span class="c-blue">dimas</span> <span class="c-white">= {</span></div>
+          <div class="code-line indent"><span class="c-green">name</span><span class="c-white">:</span> <span class="c-orange">"Dimas Erlangga"</span><span class="c-white">,</span></div>
+          <div class="code-line indent"><span class="c-green">role</span><span class="c-white">:</span> <span class="c-orange">"AI Engineer"</span><span class="c-white">,</span></div>
+          <div class="code-line indent"><span class="c-green">location</span><span class="c-white">:</span> <span class="c-orange">"Sri Lanka 🇱🇰"</span><span class="c-white">,</span></div>
+          <div class="code-line indent"><span class="c-green">target</span><span class="c-white">:</span> <span class="c-orange">"Medan 🇮🇩"</span><span class="c-white">,</span></div>
+          <div class="code-line indent"><span class="c-green">mission</span><span class="c-white">:</span> <span class="c-orange">"Financial Freedom"</span><span class="c-white">,</span></div>
+          <div class="code-line indent"><span class="c-green">consistency</span><span class="c-white">:</span> <span class="c-purple">true</span></div>
+          <div class="code-line"><span class="c-white">};</span></div>
+          <div class="code-line blank"></div>
+          <div class="code-line"><span class="c-purple">dimas</span><span class="c-white">.</span><span class="c-blue">start</span><span class="c-white">();</span> <span class="c-gray">// 22 Mar 2026</span></div>
+          <div class="code-cursor"></div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="section-divider"><hr></div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
 
-  <div id="goal" class="goal-section">
-    <div class="goal-inner reveal">
-      <div>
-        <div class="goal-label">Komitmen Saya</div>
-        <h2 class="goal-title">Dalam 5 tahun,<br>saya akan <em>bebas.</em></h2>
-        <p class="goal-body">
-          Tidak ada lagi shift 12 jam sehari. Tidak ada lagi jauh dari orang-orang yang saya cintai di Medan. Hanya <strong>laptop, koneksi internet, dan skill AI</strong> yang membawa saya ke kebebasan yang sesungguhnya.<br><br>
-          Perjalanan ini dimulai hari ini. Satu baris kode demi satu baris kode. <strong>Tidak ada alasan untuk berhenti.</strong>
-        </p>
-        <a href="#roadmap" class="btn-gold">🎯 Mulai dari Fase 1 →</a>
-      </div>
-      <div class="goal-stats-col">
-        <div class="goal-stat"><div class="goal-stat-num" data-target="5">0</div><div class="goal-stat-label">Tahun Target</div></div>
-        <div class="goal-stat"><div class="goal-stat-num" data-target="4">0</div><div class="goal-stat-label">Fase Belajar</div></div>
-        <div class="goal-stat"><div class="goal-stat-num" style="font-size:2.2rem;">∞</div><div class="goal-stat-label">Potensi</div></div>
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-label">01 — Tentang Saya</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-title">Dari Customer Service<br><em>Menuju AI Engineer</em></h2>
+          <p>Saya Dimas Erlangga, seorang perantau asal Medan yang sedang membangun karir di bidang teknologi dari Sri Lanka. Dengan tekad dan 1 jam belajar setiap hari, saya berkomitmen untuk menjadi AI Engineer profesional.</p>
+          <p>Perjalanan ini bukan hanya tentang belajar kode — ini tentang membuktikan bahwa konsistensi mengalahkan bakat, dan bahwa mimpi bebas finansial bisa diraih dari mana saja.</p>
+          <div class="about-tags">
+            <span class="tag">🌱 Fase 1 — Web Dev</span>
+            <span class="tag">🎯 Target 2030</span>
+            <span class="tag">💪 Konsisten</span>
+            <span class="tag">🇮🇩 Medan</span>
+          </div>
+        </div>
+        <div class="about-timeline">
+          <div class="timeline-item active">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <span class="tl-year">2026</span>
+              <h4>Mulai Belajar Web Dev</h4>
+              <p>HTML, CSS, JavaScript — fondasi yang kuat</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <span class="tl-year">2027</span>
+              <h4>Python & AI Engineering</h4>
+              <p>AI API, LangChain, RAG, Chatbot</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <span class="tl-year">2028</span>
+              <h4>AI Engineer & Web3</h4>
+              <p>Smart Contract, DApp, SaaS AI</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <span class="tl-year">2030</span>
+              <h4>Financial Freedom 🎉</h4>
+              <p>Pulang Medan — Remote Work — Bebas!</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<footer>
-  <div class="footer-logo">Dimas <em>Pratama</em></div>
-  <div class="footer-tagline">Medan 🇮🇩 · AI Engineer in the Making</div>
-  <div class="footer-copy">© 2025 · Dibuat dengan ☕ dan tekad</div>
-</footer>
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <div class="section-label">02 — Keahlian</div>
+      <h2 class="section-title">Stack yang Sedang<br><em>Saya Kuasai</em></h2>
 
-<script>
-// Cursor
-var cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring'),cx=0,cy=0,rx=0,ry=0;
-document.addEventListener('mousemove',function(e){cx=e.clientX;cy=e.clientY;cur.style.left=cx+'px';cur.style.top=cy+'px';});
-(function move(){rx+=(cx-rx)*0.12;ry+=(cy-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(move);})();
-document.querySelectorAll('a,button,.phase-card,.fact-card,.stat-card').forEach(function(el){
-  el.addEventListener('mouseenter',function(){document.body.classList.add('hovered');});
-  el.addEventListener('mouseleave',function(){document.body.classList.remove('hovered');});
-});
+      <div class="skills-grid">
+        <div class="skill-card" data-level="85">
+          <div class="sk-icon">🌐</div>
+          <div class="sk-info">
+            <h4>HTML</h4>
+            <p>Semantic, Forms, Tables, Accessibility</p>
+          </div>
+          <div class="sk-bar">
+            <div class="sk-fill" style="--pct: 85%"></div>
+          </div>
+          <span class="sk-pct">85%</span>
+        </div>
 
-// Nav scroll
-var nb=document.getElementById('navbar');
-window.addEventListener('scroll',function(){nb.classList.toggle('scrolled',window.scrollY>60);});
+        <div class="skill-card" data-level="65">
+          <div class="sk-icon">🎨</div>
+          <div class="sk-info">
+            <h4>CSS</h4>
+            <p>Flexbox, Grid, Animations, Responsive</p>
+          </div>
+          <div class="sk-bar">
+            <div class="sk-fill" style="--pct: 65%"></div>
+          </div>
+          <span class="sk-pct">65%</span>
+        </div>
 
-// Reveal
-var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.12});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+        <div class="skill-card" data-level="20">
+          <div class="sk-icon">⚡</div>
+          <div class="sk-info">
+            <h4>JavaScript</h4>
+            <p>DOM, Events, Async — Coming Soon</p>
+          </div>
+          <div class="sk-bar">
+            <div class="sk-fill" style="--pct: 20%"></div>
+          </div>
+          <span class="sk-pct">20%</span>
+        </div>
 
-// Counter
-var cio=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(!e.isIntersecting)return;
-    var el=e.target,target=parseInt(el.dataset.target),t0=null,dur=1200;
-    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1),ease=1-Math.pow(1-p,3);el.textContent=Math.round(ease*target);if(p<1)requestAnimationFrame(step);}
-    requestAnimationFrame(step);cio.unobserve(el);
-  });
-},{threshold:0.5});
-document.querySelectorAll('[data-target]').forEach(function(el){cio.observe(el);});
+        <div class="skill-card" data-level="10">
+          <div class="sk-icon">🐍</div>
+          <div class="sk-info">
+            <h4>Python</h4>
+            <p>AI Engineering — Phase 2</p>
+          </div>
+          <div class="sk-bar">
+            <div class="sk-fill" style="--pct: 10%"></div>
+          </div>
+          <span class="sk-pct">10%</span>
+        </div>
 
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(function(a){
-  a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
-});
-</script>
+        <div class="skill-card" data-level="5">
+          <div class="sk-icon">🤖</div>
+          <div class="sk-info">
+            <h4>AI Engineering</h4>
+            <p>LangChain, RAG, Agents — Phase 3</p>
+          </div>
+          <div class="sk-bar">
+            <div class="sk-fill" style="--pct: 5%"></div>
+          </div>
+          <span class="sk-pct">5%</span>
+        </div>
+
+        <div class="skill-card" data-level="5">
+          <div class="sk-icon">⛓️</div>
+          <div class="sk-info">
+            <h4>Web3 / Solidity</h4>
+            <p>Smart Contracts, DApp — Phase 4</p>
+          </div>
+          <div class="sk-bar">
+            <div class="sk-fill" style="--pct: 5%"></div>
+          </div>
+          <span class="sk-pct">5%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-label">03 — Proyek</div>
+      <h2 class="section-title">Yang Sudah<br><em>Saya Bangun</em></h2>
+
+      <div class="projects-grid">
+        <div class="project-card featured">
+          <div class="proj-tag">Live Project</div>
+          <div class="proj-img">
+            <div class="proj-mock">
+              <div class="mock-bar">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="mock-content">
+                <div class="mock-logo">DIMERLA</div>
+                <div class="mock-line w80"></div>
+                <div class="mock-line w60"></div>
+                <div class="mock-grid">
+                  <div class="mock-card"></div>
+                  <div class="mock-card"></div>
+                  <div class="mock-card"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-info">
+            <h3>DIMERLA Store</h3>
+            <p>Toko online dengan SEO lengkap — Google Schema, sitemap, dan custom domain. Dibangun dengan HTML & CSS murni.</p>
+            <div class="proj-stack">
+              <span>HTML</span><span>CSS</span><span>SEO</span><span>Vercel</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://www.dimastoremedan.com" target="_blank" class="proj-btn">Live Site →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="proj-tag">Learning Project</div>
+          <div class="proj-img dark">
+            <div class="proj-mock dark">
+              <div class="mock-bar">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="mock-content dark">
+                <div class="mock-logo small">Roadmap</div>
+                <div class="mock-line w90"></div>
+                <div class="mock-line w70"></div>
+                <div class="mock-progress">
+                  <div class="mock-bar-prog" style="width:85%"></div>
+                </div>
+                <div class="mock-line w50"></div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-info">
+            <h3>Roadmap App V11</h3>
+            <p>Aplikasi roadmap belajar personal dengan progress tracking, mini projects, dan phase warnings.</p>
+            <div class="proj-stack">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card coming">
+          <div class="proj-tag">Coming Soon</div>
+          <div class="proj-img pulse">
+            <div class="coming-icon">🤖</div>
+            <p>AI Chatbot</p>
+          </div>
+          <div class="proj-info">
+            <h3>AI Chatbot DIMERLA</h3>
+            <p>Chatbot berbasis Claude API yang menjawab pertanyaan tentang produk secara otomatis.</p>
+            <div class="proj-stack">
+              <span>Python</span><span>Claude API</span><span>FastAPI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-label">04 — Kontak</div>
+      <div class="contact-grid">
+        <div class="contact-text">
+          <h2 class="section-title">Mari Bekerja<br><em>Bersama</em></h2>
+          <p>Punya proyek menarik atau ingin berdiskusi tentang AI dan Web Development? Jangan ragu untuk menghubungi saya!</p>
+          <div class="contact-info">
+            <a href="https://www.dimastoremedan.com" target="_blank" class="contact-item">
+              <span class="ci-icon">🌐</span>
+              <span>dimastoremedan.com</span>
+            </a>
+            <a href="https://github.com/dimaserla2506-droid" target="_blank" class="contact-item">
+              <span class="ci-icon">💻</span>
+              <span>github.com/dimaserla2506-droid</span>
+            </a>
+            <a href="https://wa.me/6281334331776" target="_blank" class="contact-item">
+              <span class="ci-icon">💬</span>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form">
+          <div class="form-group">
+            <label>Nama</label>
+            <input type="text" placeholder="Nama kamu">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="email@contoh.com">
+          </div>
+          <div class="form-group">
+            <label>Pesan</label>
+            <textarea placeholder="Ceritakan proyekmu..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary full">
+            <span>Kirim Pesan</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-left">
+          <div class="footer-logo">DE<span>.</span></div>
+          <p>Dimas Erlangga · Sri Lanka → Medan → Dunia 🇮🇩</p>
+        </div>
+        <div class="footer-right">
+          <p>Dibangun dengan HTML & CSS murni</p>
+          <p class="footer-copy">© 2026 Dimas Erlangga. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
